@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Responsive layout utilities ─────────────────────────────────────────── */
+
+/* Nav */
+.r-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 0.5px solid #e0ddd8;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.r-nav-links { display: flex; gap: 28px; }
+.r-nav-right  { display: flex; gap: 18px; align-items: center; }
+
+/* Split 2-col sections */
+.r-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* 3-col grid */
+.r-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+/* 2-col grid */
+.r-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 64px;
+}
+
+/* 4-col product grid */
+.r-products-grid {
+  display: grid;
+  gap: 1px;
+  background: #ccc;
+}
+
+/* 4-col steps grid */
+.r-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Footer 3-col */
+.r-footer-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 32px;
+}
+
+/* Trust bar */
+.r-trust-bar {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.r-trust-bar::-webkit-scrollbar { display: none; }
+
+/* Catalog layout */
+.r-catalog {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: flex-start;
+}
+
+/* Product detail layout */
+.r-product-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Hero CTA buttons */
+.r-hero-btns {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* CTA button group */
+.r-btn-group {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ── Mobile breakpoint (≤ 640px) ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .r-nav { padding: 14px 16px; flex-direction: column; align-items: flex-start; }
+  .r-nav-links { display: none; }
+  .r-nav-right { gap: 12px; }
+
+  .r-split { grid-template-columns: 1fr; }
+  .r-grid-3 { grid-template-columns: 1fr; }
+  .r-grid-2 { grid-template-columns: 1fr; gap: 14px 0; }
+  .r-steps-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .r-footer-grid { grid-template-columns: 1fr; }
+  .r-products-grid { grid-template-columns: 1fr 1fr !important; }
+
+  .r-catalog { grid-template-columns: 1fr; }
+  .r-product-detail { grid-template-columns: 1fr; }
+
+  .r-hero-btns { flex-direction: column; align-items: center; }
+  .r-section-pad { padding-left: 16px !important; padding-right: 16px !important; }
+  .r-section-pad-v { padding-top: 40px !important; padding-bottom: 40px !important; }
+}
+
+/* ── Tablet breakpoint (641px – 1024px) ──────────────────────────────────── */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .r-nav { padding: 16px 24px; }
+  .r-nav-links { gap: 18px; }
+  .r-grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .r-steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .r-footer-grid { grid-template-columns: 1fr 1fr; }
+  .r-products-grid { grid-template-columns: repeat(2, 1fr) !important; }
+  .r-catalog { grid-template-columns: 180px 1fr; }
+  .r-product-detail { grid-template-columns: 1fr 1fr; }
+}
+
+/* Hide native number input spinners — use custom +/- buttons instead */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
